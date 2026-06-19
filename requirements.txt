@@ -1,0 +1,22 @@
+# 추론/모델
+torch>=2.2
+torchvision>=0.17
+
+# 전처리
+opencv-python>=4.9
+numpy>=1.26
+Pillow>=10.0
+
+# 지표
+scikit-learn>=1.4
+
+# 설정 / 유틸
+PyYAML>=6.0
+tqdm>=4.66
+
+# 테스트
+pytest>=8.0
+
+# (선택) ImageNet val 다운로드용 — Colab에서 사용
+# datasets>=2.18
+# huggingface_hub>=0.22

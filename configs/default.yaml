@@ -1,0 +1,31 @@
+# 분류 실험 기본 설정
+# 한 config = 실험 1군. 결과는 results/<name>.json 에 저장됨.
+
+name: baseline_resnet50
+
+# --- 모델 ---
+model: resnet50          # resnet50 | mobilenet_v3_small | efficientnet_b0
+
+# --- 데이터 ---
+data_dir: data/imagenet_val   # ImageFolder 형식: <data_dir>/<wnid>/*.JPEG
+limit: null                    # null이면 전체, 정수면 그만큼만 (스모크용)
+
+# --- 전처리 (PreprocessConfig) ---
+preprocess:
+  out_size: 224          # 입력 한 변 크기 (해상도 레버)
+  use_gray: false
+  denoise: null          # null | gaussian | median | nlm
+  clahe: false
+  clip_limit: 2.0
+  tile_grid_size: [8, 8]
+
+# --- DataLoader (입력 파이프라인 실험 변수) ---
+loader:
+  batch_size: 32         # 처리량 측정용. 지연 측정은 batch_size=1
+  num_workers: 4
+  pin_memory: true
+
+# --- 벤치마크 ---
+benchmark:
+  warmup: 10
+  amp: false             # CUDA에서 FP16(autocast) 사용 여부
